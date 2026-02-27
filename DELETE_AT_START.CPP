@@ -1,0 +1,68 @@
+#include<iostream>
+using namespace std;
+class node{
+    public:
+int data;
+node*next=NULL;
+node*prev=NULL;
+
+node(int value){
+data=value;
+next=NULL;
+prev=NULL;    
+}
+
+};
+
+node*CreateDLL(int arr[] , int index , int size , node*back){
+if(index==size){
+    return NULL;
+}
+
+else{
+node*temp;
+temp=new node(arr[index]);
+temp->prev=back;
+temp->next= CreateDLL(arr , index+1 , size, temp);
+return temp;
+}
+}
+ int main(){
+ int size;
+cout<<"enter the size of array..";
+cin>>size;
+
+int arr[100];
+cout<<"enter the element of array.. ";
+for(int i=0; i<size; i++){
+cin>>arr[i];
+}
+
+node*head;head=NULL;
+head=CreateDLL(arr , 0 , size , NULL);
+
+ 
+if(head!=NULL){
+
+node*delet; delet=head;
+head=head->next;
+delete delet;
+// head->prev=NULL;
+if(head){
+head->prev=NULL;
+}
+}
+
+
+// print data
+node*print; print=head;
+while(print->next!=NULL){
+cout<<print->prev<<" "<<print->data<<" "<<print->next<<"\n";
+print=print->next;
+}
+ 
+if(print->next==NULL){
+cout<<print->prev<<" "<<print->data<<" "<<print->next;
+ }
+
+ }
